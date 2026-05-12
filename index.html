@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alex Rivera — Software Developer</title>
+
+  <!-- Google Fonts: loaded before our CSS so fonts are ready when styles apply -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!--
+    CSS is split into focused files and loaded in order:
+      1. variables.css  — design tokens (colours, fonts, spacing)
+      2. base.css       — reset, body defaults, shared utilities
+      3. nav.css        — top navigation bar
+      4. hero.css       — full-screen landing section
+      5. sections.css   — about, projects, skills, references, contact, footer
+      6. animations.css — keyframes and scroll-reveal transitions
+  -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       NAVIGATION
+       position:fixed keeps it visible while scrolling.
+       JS adds .scrolled to show a shadow once the user scrolls.
+  ══════════════════════════════════════════ -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#hero">Alex Rivera</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#references">References</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO — first thing the visitor sees
+       min-height:100vh stretches it to fill the viewport.
+  ══════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-bg"></div>      <!-- decorative radial gradient layer -->
+    <div class="hero-ring"></div>    <!-- slowly-spinning decorative circle -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">👋 Hello, I'm</p>
+      <h1>Alex Rivera,<br><em>Software Developer</em></h1>
+      <p class="hero-sub">I build thoughtful, human-centred software — from elegant APIs to interfaces people genuinely enjoy using.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">See my work</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ABOUT
+  ══════════════════════════════════════════ -->
+  <section id="about">
+    <!-- .reveal marks elements for the scroll-reveal observer in scroll.js -->
+    <div class="reveal">
+      <p class="section-label">About Me</p>
+      <h2>A developer who cares<br>about craft & people</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>Hi! I'm Alex, a full-stack developer with over 5 years of experience turning complex problems into clean, maintainable code. I grew up tinkering with computers and never quite stopped.</p>
+        <p>I believe great software is less about clever tricks and more about genuine empathy — understanding what people actually need and building something that gets out of their way.</p>
+        <p>When I'm not coding, you'll find me hiking trails around Vancouver, nurturing my sourdough starter, or reading way too many tech blogs over a third cup of coffee.</p>
+        <div style="margin-top:1.8rem;">
+          <a href="#contact" class="btn btn-primary">Say hello →</a>
+        </div>
+      </div>
+      <!-- Info card on the right side of the grid -->
+      <div class="about-card">
+        <div class="avatar-placeholder">AR</div>
+        <h3>Alex Rivera</h3>
+        <div class="role">Full-Stack Software Developer</div>
+        <p class="about-location">📍 Vancouver, BC &nbsp;·&nbsp; Open to remote</p>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Years exp.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">30+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">12</div>
+            <div class="stat-label">Happy clients</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PROJECTS
+       Cards generated here; hover effects are in sections.css.
+  ══════════════════════════════════════════ -->
+  <section id="projects">
+    <div class="reveal">
+      <p class="section-label">Projects</p>
+      <h2>Things I've built</h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-icon">🌿</div>
+        <h3>GreenTrack</h3>
+        <p>A carbon footprint tracker that helps households understand and reduce their environmental impact with personalised weekly insights.</p>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">📚</div>
+        <h3>ShelfMate</h3>
+        <p>A reading companion app that tracks your book list, suggests your next read using ML, and connects you with friends' libraries.</p>
+        <div class="tags">
+          <span class="tag">Next.js</span>
+          <span class="tag">Python</span>
+          <span class="tag">OpenAI API</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🔔</div>
+        <h3>PulseAlert</h3>
+        <p>Real-time infrastructure monitoring with smart alert deduplication — reduced alert fatigue by 70% for a mid-sized SaaS company.</p>
+        <div class="tags">
+          <span class="tag">Go</span>
+          <span class="tag">Kafka</span>
+          <span class="tag">Grafana</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🎨</div>
+        <h3>Paletto</h3>
+        <p>A design-token management tool for teams. Sync your colour palettes, typography, and spacing across Figma and your codebase.</p>
+        <div class="tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">Figma API</span>
+          <span class="tag">CLI</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">💬</div>
+        <h3>Hearth</h3>
+        <p>A community forum platform built for small neighbourhoods — hyperlocal, low-noise, and genuinely useful for neighbours.</p>
+        <div class="tags">
+          <span class="tag">Ruby on Rails</span>
+          <span class="tag">Hotwire</span>
+          <span class="tag">Redis</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">⚡</div>
+        <h3>Fastlane CLI</h3>
+        <p>An open-source developer utility for automating repetitive git workflows. Over 2,000 downloads on npm.</p>
+        <div class="tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">Shell</span>
+          <span class="tag">Open Source</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SKILLS
+       Uses a distinct parchment background to visually
+       separate this section from its neighbours.
+  ══════════════════════════════════════════ -->
+  <section id="skills">
+    <div class="reveal">
+      <p class="section-label">Skills</p>
+      <h2>My toolkit</h2>
+    </div>
+    <div class="skills-grid reveal">
+
+      <div class="skill-group">
+        <h4>Frontend</h4>
+        <div class="skill-item"><span class="skill-dot"></span>React / Next.js</div>
+        <div class="skill-item"><span class="skill-dot"></span>TypeScript</div>
+        <div class="skill-item"><span class="skill-dot"></span>CSS / Tailwind</div>
+        <div class="skill-item"><span class="skill-dot"></span>Figma</div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Backend</h4>
+        <div class="skill-item"><span class="skill-dot"></span>Node.js / Express</div>
+        <div class="skill-item"><span class="skill-dot"></span>Python / Django</div>
+        <div class="skill-item"><span class="skill-dot"></span>Go</div>
+        <div class="skill-item"><span class="skill-dot"></span>Ruby on Rails</div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Data & Infra</h4>
+        <div class="skill-item"><span class="skill-dot"></span>PostgreSQL / Redis</div>
+        <div class="skill-item"><span class="skill-dot"></span>Docker / Kubernetes</div>
+        <div class="skill-item"><span class="skill-dot"></span>AWS / GCP</div>
+        <div class="skill-item"><span class="skill-dot"></span>Kafka</div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Practices</h4>
+        <div class="skill-item"><span class="skill-dot"></span>Agile / Scrum</div>
+        <div class="skill-item"><span class="skill-dot"></span>Test-Driven Dev</div>
+        <div class="skill-item"><span class="skill-dot"></span>CI/CD Pipelines</div>
+        <div class="skill-item"><span class="skill-dot"></span>Code Review</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       REFERENCES
+  ══════════════════════════════════════════ -->
+  <section id="references">
+    <div class="reveal">
+      <p class="section-label">References</p>
+      <h2>Kind words from people I've worked with</h2>
+    </div>
+    <div class="refs-grid">
+
+      <div class="ref-card reveal">
+        <p>Alex has a rare combination of technical depth and human warmth. They shipped features faster than anyone on our team while always making time to mentor junior devs.</p>
+        <div class="ref-author">
+          <div class="ref-avatar" style="background:#c1694f;">SL</div>
+          <div>
+            <div class="ref-name">Sarah Lin</div>
+            <div class="ref-title">Engineering Manager, Acme Corp</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-card reveal">
+        <p>Working with Alex felt effortless. They asked the right questions, pushed back when it mattered, and delivered something even better than what we imagined.</p>
+        <div class="ref-author">
+          <div class="ref-avatar" style="background:#7a5c3e;">MT</div>
+          <div>
+            <div class="ref-name">Marcus Tanaka</div>
+            <div class="ref-title">Product Lead, Sprout Digital</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-card reveal">
+        <p>I've worked with a lot of developers. Alex stands out because they actually care — about the code, about the product, and about the people using it.</p>
+        <div class="ref-author">
+          <div class="ref-avatar" style="background:#8b7355;">JP</div>
+          <div>
+            <div class="ref-name">Jamie Park</div>
+            <div class="ref-title">CTO, Folio Labs</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CONTACT
+  ══════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="reveal">
+      <p class="section-label">Contact</p>
+      <h2>Let's build something together</h2>
+      <p class="sub">I'm always open to interesting projects, collaborations, or just a good conversation about code.</p>
+    </div>
+    <div class="contact-box reveal">
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:alex@example.com">
+          <span class="icon">✉️</span>alex@example.com
+        </a>
+        <a class="contact-link" href="https://github.com/" target="_blank">
+          <span class="icon">🐙</span>github.com/alexrivera
+        </a>
+        <a class="contact-link" href="https://linkedin.com/" target="_blank">
+          <span class="icon">💼</span>linkedin.com/in/alexrivera
+        </a>
+        <a class="contact-link" href="https://twitter.com/" target="_blank">
+          <span class="icon">🐦</span>@alexrivera_dev
+        </a>
+      </div>
+      <a href="mailto:alex@example.com" class="btn btn-primary contact-btn-full">Send me a message</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer>
+    <p>Crafted with care by Alex Rivera &nbsp;·&nbsp; © 2026 &nbsp;·&nbsp; Vancouver, BC</p>
+  </footer>
+
+  <!--
+    JS files loaded at the bottom of <body> so the HTML is parsed first.
+    Each file handles one concern only.
+  -->
+  <script src="js/nav.js"></script>
+  <script src="js/scroll.js"></script>
+
+</body>
+</html>
